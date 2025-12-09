@@ -1,0 +1,185 @@
+/* ========== VARIAVEIS GLOBAIS ========== */
+:root {
+    --azul: #007bff;
+    --azul-hover: #0056b3;
+    --cinza-claro: #f4f4f4;
+    --preto-texto: #333;
+    --branco: #fff;
+    --borda-escura: #222;
+    --sombra: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== BASE ========== */
+body {
+    background-color: var(--cinza-claro);
+    margin: 0;
+    margin-top: 60px; /* Espaço para o menu fixo no topo */
+    font-family: Arial, sans-serif;
+    color: var(--preto-texto);
+    
+}
+
+/* ========== MENU FIXO PRINCIPAL ========== */
+.menu-principal {
+    width: 100%;
+    background-color: var(--azul);
+    position: fixed; /* Fixa o menu no topo */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    box-shadow: var(--sombra);
+}
+
+/* ========== LISTA DE LINKS ========== */
+.menu-principal ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-principal li a {
+    display: block;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: var(--branco);
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.menu-principal li a:hover {
+    background-color: var(--azul-hover);
+}
+
+/* Estilo do texto descritivo dentro do link (ex: "Nossa História") */
+.descricao-link {
+    display: block; 
+    font-size: 0.75em;
+    font-weight: 400;
+    text-transform: none;
+    margin-top: -3px;
+    color: #ccc;
+}
+
+/* ========== ESTRUTURA E ESTILO DO DROPDOWN (SUBMENU) ========== */
+
+.dropdown {
+    position: relative; 
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none; /* Esconde o submenu por padrão */
+    position: absolute;
+    top: 100%; /* Posiciona abaixo do link principal */
+    background-color: var(--branco); 
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1001; 
+}
+
+/* Estilo dos links dentro do submenu */
+.dropdown-content a {
+    color: var(--preto-texto); 
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--cinza-claro); 
+}
+
+/* MOSTRA o submenu quando passa o mouse sobre o item principal */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Estilo do texto informativo dentro do submenu */
+.submenu-info-text {
+    color: #666;
+    padding: 12px 16px;
+    font-size: 0.8em;
+    border-top: 1px solid #eee;
+    margin-top: 5px;
+}
+
+
+/* ========== BOTÃO HAMBURGUER E RESPONSIVIDADE (MEDIA QUERY) ========== */
+.menu-toggle {
+    display: none; /* Esconde o botão em telas grandes */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: absolute;
+    left: 15px;
+    height: 100%;
+}
+
+.menu-toggle span {
+    height: 3px;
+    width: 25px;
+    background: var(--branco);
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex; /* Mostra o botão hamburguer */
+    }
+
+    .menu-principal ul {
+        display: none; /* Esconde os links do menu por padrão (será mostrado pelo JS) */
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: var(--azul-hover);
+        border-top: 2px solid var(--borda-escura);
+        padding-bottom: 5px;
+    }
+
+    /* O JAVASCRIPT ADICIONA ESTA CLASSE para mostrar o menu em telas pequenas */
+    .menu-principal ul.active {
+        display: flex; 
+    }
+
+    .menu-principal li {
+        width: 100%;
+    }
+
+    .menu-principal li a {
+        padding: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* O submenu (dropdown) se expande na vertical em telas pequenas */
+    .dropdown .dropdown-content {
+        position: static; /* Não flutua, mas fica empilhado */
+        box-shadow: none;
+        width: 100%;
+        min-width: unset;
+        background-color: var(--azul-hover);
+    }
+    
+    .dropdown-content a {
+        padding-left: 30px; 
+        text-align: center;
+        color: var(--branco);
+    }
+    
+    .dropdown-content a:hover {
+        background-color: #003a7a;
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset='utf-8'>
+    <title>Minha Pagina Oficial</title>
+    <link rel="stylesheet" href="estilo.css">
+    
+    <style id="critical" type="text/css">
+        /* Adicione aqui qualquer CSS que precisa carregar imediatamente */
+    </style>
+</head>
+<body class="render-route-store-home">
+
+    <div class="apagina-store-theme-1-x-custom-topbar">
+        <div class="apagina-store-theme-1-x-custom-topbar--text">
+            <span>Minha Pagina Oficial</span>
+        </div>
+    </div>
+    
+    <nav class="menu-principal">
+        <div class="menu-toggle"> 
+            <span></span> <span></span> <span></span> 
+        </div>
+
+        <ul id="menu-list"> 
+            <li class="apagina-store-theme-1-x-custom-menu--item"></li>
+            
+            <li class="dropdown">
+                <div class="dropdown-content">
+                    <a href="/servicos/web">Desenvolvimento Web</a>
+                    <a href="/servicos/design">Design Gráfico</a>
+                    <a href="/servicos/consultoria">Consultoria</a>
+                    <p class="submenu-info-text">Veja nossa lista completa.</p>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="/sobre">
+                </a>
+                <div class="dropdown-content">
+                    <a href="/sobre/missao">Nossa Missão</a>
+                    <a href="/sobre/historia">Nossa História</a>
+                    <a href="/sobre/equipe">Equipe</a>
+                    <p class="submenu-info-text">Conheça nossos pilares.</p>
+                </div>
+            </li>
+            <li><a href="/sobre">sobre</a></li>
+            <li><a href="/contato">Contato</a></li> 
+            <li><a href="/videos">Vídeos</a></li>
+            <li><a href="/fotos">Fotos</a></li>
+        </ul>
+    </nav>
+    
+    <main class="vtex-store__template">
+        <h1>Seja Bem-vindo!</h1>
+    </main>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const menuList = document.querySelector('#menu-list');
+
+        menuToggle.addEventListener('click', function() {
+            menuList.classList.toggle('active');
+            menuToggle.classList.toggle('is-open');
+        });
+    </script>
+    
+</body>
+</html>
